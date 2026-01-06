@@ -21,7 +21,6 @@ const allowedOrigins = env.ALLOWED_ORIGINS?.split(',') || [
 app.use(
   cors({
     origin: (origin, callback) => {
-      // Allow requests with no origin (like mobile apps or curl)
       if (!origin) return callback(null, true);
 
       if (allowedOrigins.includes(origin)) {
